@@ -501,8 +501,10 @@ Item {
     MappingProperty { id: showFX2; path: "mapping.state.showFX2" }
     MappingProperty { id: showFX3; path: "mapping.state.showFX3" }
     MappingProperty { id: showFX4; path: "mapping.state.showFX4" }
-    property bool topFXPanel: topFXOverlay.value || (showFX1.value && (topFXUnit ? (topFXUnit.value == 1) : false)) || (showFX2.value && (topFXUnit ? (topFXUnit.value == 2) : false)) || (showFX3.value && (topFXUnit ? (topFXUnit.value == 3) : false)) || (showFX4.value && (topFXUnit ? (topFXUnit.value == 4) : false))
-    property bool bottomFXPanel: bottomPerformanceOverlay.value || (showFX1.value && (bottomFXUnit ? (bottomFXUnit.value == 1) : false)) || (showFX2.value && (bottomFXUnit ? (bottomFXUnit.value == 2) : false)) || (showFX3.value && (bottomFXUnit ? (bottomFXUnit.value == 3) : false)) || (showFX4.value && (bottomFXUnit ? (bottomFXUnit.value == 4) : false))
+    // !!(...): showFX1-4 only exist on S8/S4MK3/D2. On the S5 they are undefined, which made the expression
+    // undefined once the overlay was released; QML rejects undefined for a bool and the FX panel stayed open.
+    property bool topFXPanel: !!(topFXOverlay.value || (showFX1.value && (topFXUnit ? (topFXUnit.value == 1) : false)) || (showFX2.value && (topFXUnit ? (topFXUnit.value == 2) : false)) || (showFX3.value && (topFXUnit ? (topFXUnit.value == 3) : false)) || (showFX4.value && (topFXUnit ? (topFXUnit.value == 4) : false)))
+    property bool bottomFXPanel: !!(bottomPerformanceOverlay.value || (showFX1.value && (bottomFXUnit ? (bottomFXUnit.value == 1) : false)) || (showFX2.value && (bottomFXUnit ? (bottomFXUnit.value == 2) : false)) || (showFX3.value && (bottomFXUnit ? (bottomFXUnit.value == 3) : false)) || (showFX4.value && (bottomFXUnit ? (bottomFXUnit.value == 4) : false)))
 
     MappingProperty { id: footerPage;  path: propertiesPath + ".footer_page" }
     MappingProperty { id: footerHasContent; path: propertiesPath + ".footerHasContent" }
